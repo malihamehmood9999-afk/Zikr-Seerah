@@ -22,7 +22,10 @@ class ZikrCounterCard extends StatefulWidget {
 class _ZikrCounterCardState extends State<ZikrCounterCard> {
   int _count = 0;
 
-  void _increment() => setState(() { if (_count < widget.targetCount) _count++; });
+  void _increment() => setState(() {
+    if (_count < widget.targetCount) _count++;
+  });
+
   void _reset() => setState(() => _count = 0);
 
   @override
@@ -43,8 +46,6 @@ class _ZikrCounterCardState extends State<ZikrCounterCard> {
                   fontSize: 28,
                   fontFamily: 'serif',
                   color: AppColors.accent,
-                  letterSpacing: 2,
-                  fontWeight: FontWeight.w500,
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -56,7 +57,6 @@ class _ZikrCounterCardState extends State<ZikrCounterCard> {
                 fontSize: 16,
                 fontStyle: FontStyle.italic,
                 color: AppColors.textLight,
-                letterSpacing: 0.5,
               ),
               textAlign: TextAlign.center,
             ),
@@ -73,7 +73,7 @@ class _ZikrCounterCardState extends State<ZikrCounterCard> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Progress', style: const TextStyle(fontSize: 13, color: AppColors.textHint)),
+                const Text('Progress', style: TextStyle(fontSize: 13, color: AppColors.textHint)),
                 Text(
                   '$_count / ${widget.targetCount}',
                   style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.accent),
@@ -96,7 +96,7 @@ class _ZikrCounterCardState extends State<ZikrCounterCard> {
                 Expanded(
                   child: ElevatedButton(
                     onPressed: _increment,
-                    child: const Text('+1', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                    child: const Text('+1', style: TextStyle(fontSize: 18)),
                   ),
                 ),
                 const SizedBox(width: 12),

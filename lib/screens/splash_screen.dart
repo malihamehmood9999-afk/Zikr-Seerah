@@ -13,7 +13,6 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    // 3 seconds baad Auth screen pe jayega
     Future.delayed(const Duration(seconds: 3), () {
       if (mounted) {
         Navigator.pushReplacement(
@@ -27,64 +26,59 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.primary,  // Dark Green Background
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            // Logo / Icon
-            Container(
-              padding: const EdgeInsets.all(25),
-              decoration: BoxDecoration(
-                color: AppColors.gold.withOpacity(0.2),
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(
-                Icons.mosque,
-                size: 80,
-                color: AppColors.gold,
-              ),
+      body: Container(
+        // Background Image
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage('assets/images/splash.jpg'),
+            fit: BoxFit.cover,
+          ),
+        ),
+        child: Container(
+          // Dark overlay to make text readable
+          decoration: BoxDecoration(
+            color: Colors.black.withAlpha(128), // Semi-transparent black
+          ),
+          child: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                // Arabic Name
+                const Text(
+                  'ذِكْر وَسِيرَة',
+                  style: TextStyle(
+                    fontSize: 36,
+                    fontWeight: FontWeight.bold,
+                    fontFamily: 'serif',
+                    color: Colors.white,
+                    letterSpacing: 2,
+                    shadows: [
+                      Shadow(
+                        color: Colors.black54,
+                        blurRadius: 8,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
+                // English Name
+                const Text(
+                  'Zikr & Seerah',
+                  style: TextStyle(
+                    fontSize: 20,
+                    color: Colors.white70,
+                    letterSpacing: 2,
+                  ),
+                ),
+                const SizedBox(height: 50),
+                // Loading Indicator
+                CircularProgressIndicator(
+                  valueColor: AlwaysStoppedAnimation<Color>(AppColors.accent),
+                  backgroundColor: Colors.white24,
+                ),
+              ],
             ),
-            const SizedBox(height: 30),
-
-            // App Name
-            const Text(
-              '🕌 Zikr & Seerah',
-              style: TextStyle(
-                fontSize: 32,
-                fontWeight: FontWeight.bold,
-                color: AppColors.gold,
-                letterSpacing: 2,
-              ),
-            ),
-            const SizedBox(height: 15),
-
-            // Arabic Text
-            const Text(
-              'ٱلسَّلَامُ عَلَيْكُمْ',
-              style: TextStyle(
-                fontSize: 20,
-                fontFamily: 'serif',
-                color: Colors.white70,
-              ),
-            ),
-            const SizedBox(height: 10),
-
-            const Text(
-              'Assalamualaikum',
-              style: TextStyle(
-                fontSize: 16,
-                color: Colors.white54,
-              ),
-            ),
-            const SizedBox(height: 50),
-
-            // Loading Indicator
-            CircularProgressIndicator(
-              valueColor: AlwaysStoppedAnimation<Color>(AppColors.gold),
-              backgroundColor: Colors.white24,
-            ),
-          ],
+          ),
         ),
       ),
     );

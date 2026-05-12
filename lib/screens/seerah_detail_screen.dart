@@ -64,7 +64,7 @@ This marks Year 1 of the Islamic Calendar.
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.cream,
+      backgroundColor: AppColors.primary,
       appBar: AppBar(title: Text(_getStoryTitle())),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),

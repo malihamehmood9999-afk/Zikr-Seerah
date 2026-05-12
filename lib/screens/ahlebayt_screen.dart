@@ -7,7 +7,7 @@ class AhleBaytScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.cream,
+      backgroundColor: AppColors.background,
       appBar: AppBar(title: const Text('Ahle-Bayt (AS)')),
       body: ListView(
         padding: const EdgeInsets.all(16),

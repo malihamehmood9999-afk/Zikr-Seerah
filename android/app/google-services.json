@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "255490070610",
+    "project_id": "zikr-f9292",
+    "storage_bucket": "zikr-f9292.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:255490070610:android:7de8a5c6988b4509a2678b",
+        "android_client_info": {
+          "package_name": "com.example.projects"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBfJOFE7nrJzuVw4BkGHVB-94hmHvSMoP8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
