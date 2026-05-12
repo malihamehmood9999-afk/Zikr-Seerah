@@ -1,37 +1,17 @@
-# Zikr & Seerah
-### Seerah of Prophet Muhammad ﷺ & His Family
+# zikr_and_seerah
 
-A mobile app developed as a semester project for Mobile App Development (MAD)
-at Riphah International University, Sahiwal Campus.
+A new Flutter project.
 
----
+## Getting Started
 
-## 👥 Team
-| Name | ID | Program |
-|---|---|---|
-| Maliha Mehmood | S24-bscs-0007 | BSCS |
-| Zunaira | S24-bscs-0018 | BSCS |
+This project is a starting point for a Flutter application.
 
-**Course Instructor:** Muhammad Jamshaid Iqbal
-**Submitted Date:** 26 - 03 - 2026
+A few resources to get you started if this is your first Flutter project:
 
----
+- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
+- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
+- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
 
-## 🛠️ Tech Stack
-- Flutter / Dart — Cross-platform mobile development
-- Firebase — Authentication + Firestore
-- SQLite — Offline story storage
-
----
-
-##  Features
--  Interactive Timeline of Prophet's life
--  Family Tree with clickable nodes
--  Story Module with authentic references
--  Daily Lesson Notification
--  Bookmark favorite stories
--  Audio narration option
-
----
-
-## 📂 Project Structure
+For help getting started with Flutter development, view the
+[online documentation](https://docs.flutter.dev/), which offers tutorials,
+samples, guidance on mobile development, and a full API reference.
