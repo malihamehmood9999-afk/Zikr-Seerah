@@ -13,17 +13,29 @@ class MyApp extends StatelessWidget {
       title: 'Zikr & Seerah',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
+        brightness: Brightness.dark,
         primaryColor: AppColors.primary,
-        scaffoldBackgroundColor: AppColors.cream,
+        scaffoldBackgroundColor: AppColors.background,
         appBarTheme: const AppBarTheme(
           backgroundColor: AppColors.primary,
-          foregroundColor: AppColors.gold,
+          foregroundColor: AppColors.textDark,
           elevation: 0,
           centerTitle: true,
         ),
+        bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+          backgroundColor: AppColors.primary,
+          selectedItemColor: AppColors.textDark,
+          unselectedItemColor: AppColors.textHint,
+          type: BottomNavigationBarType.fixed,
+        ),
+        cardTheme: const CardThemeData(
+          color: AppColors.cardBg,
+          elevation: 4,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(20))),
+        ),
         useMaterial3: true,
       ),
-      home: const SplashScreen(),  // Splash Screen se start
+      home: const SplashScreen(),
     );
   }
 }

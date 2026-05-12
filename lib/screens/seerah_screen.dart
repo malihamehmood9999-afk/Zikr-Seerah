@@ -14,7 +14,7 @@ class SeerahScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.cream,
+      backgroundColor: AppColors.primary,
       appBar: AppBar(title: const Text('Seerah - Life of Prophet ﷺ')),
       body: ListView.builder(
         padding: const EdgeInsets.all(16),
@@ -22,8 +22,12 @@ class SeerahScreen extends StatelessWidget {
         itemBuilder: (context, index) {
           final story = stories[index];
           return GestureDetector(
-            onTap: () => Navigator.push(context,
-                MaterialPageRoute(builder: (context) => SeerahDetailScreen(storyId: story['id']!))),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => SeerahDetailScreen(storyId: story['id']!),
+              ),
+            ),
             child: Container(
               margin: const EdgeInsets.only(bottom: 14),
               padding: const EdgeInsets.all(16),
@@ -37,7 +41,7 @@ class SeerahScreen extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: AppColors.gold.withOpacity(0.1),
+                      color: AppColors.gold.withAlpha(25),
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: Icon(Icons.star, color: AppColors.gold, size: 26),
@@ -47,11 +51,22 @@ class SeerahScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(story['title']!,
-                            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: AppColors.textDark)),
+                        Text(
+                          story['title']!,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 15,
+                            color: AppColors.textDark,
+                          ),
+                        ),
                         const SizedBox(height: 4),
-                        Text(story['subtitle']!,
-                            style: TextStyle(fontSize: 12, color: AppColors.textLight)),
+                        Text(
+                          story['subtitle']!,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: AppColors.textLight,
+                          ),
+                        ),
                       ],
                     ),
                   ),
