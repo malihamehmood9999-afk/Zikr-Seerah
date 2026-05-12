@@ -10,12 +10,10 @@ class AuthScreen extends StatefulWidget {
 }
 
 class _AuthScreenState extends State<AuthScreen> {
-  bool _isLogin = true; // true = Login, false = Signup
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.cream,
+      backgroundColor: AppColors.primary,  // Deep Teal Background
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24.0),
@@ -23,7 +21,7 @@ class _AuthScreenState extends State<AuthScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Logo
+              // Logo / Icon
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
@@ -33,48 +31,45 @@ class _AuthScreenState extends State<AuthScreen> {
                 child: Icon(
                   Icons.mosque,
                   size: 60,
-                  color: AppColors.primary,
+                  color: AppColors.gold,
                 ),
               ),
               const SizedBox(height: 30),
 
               // Title
               Text(
-                _isLogin ? 'Welcome Back!' : 'Create Account',
+                'Assalamualaikum! 👋',
                 style: TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.primary,
+                  color: AppColors.textLight,  // Soft White
                 ),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 10),
 
               Text(
-                _isLogin
-                    ? 'Sign in to continue your spiritual journey'
-                    : 'Join us to track your Zikr',
+                'Sign in to continue your spiritual journey',
                 style: TextStyle(
                   fontSize: 14,
-                  color: AppColors.textLight,
+                  color: AppColors.textLight.withOpacity(0.8),
                 ),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 40),
 
-              // Continue with Google Button
+              // Continue with Google Button (Gold Outline)
               SizedBox(
                 height: 55,
                 child: OutlinedButton(
                   onPressed: () {
-                    // Direct Main Screen pe jayega (baad mein Firebase add karenge)
                     Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(builder: (context) => const MainScreen()),
                     );
                   },
                   style: OutlinedButton.styleFrom(
-                    side: BorderSide(color: AppColors.primary, width: 1.5),
+                    side: BorderSide(color: AppColors.gold, width: 1.5),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(15),
                     ),
@@ -82,14 +77,14 @@ class _AuthScreenState extends State<AuthScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.g_mobiledata, color: Colors.red, size: 28),
+                      Icon(Icons.g_mobiledata, color: AppColors.gold, size: 28),
                       const SizedBox(width: 12),
                       Text(
                         'Continue with Google',
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w500,
-                          color: AppColors.textDark,
+                          color: AppColors.gold,
                         ),
                       ),
                     ],
@@ -98,20 +93,20 @@ class _AuthScreenState extends State<AuthScreen> {
               ),
               const SizedBox(height: 20),
 
-              // OR Divider
+              // OR Divider (Gold color)
               Row(
                 children: [
-                  Expanded(child: Divider(color: AppColors.border)),
+                  Expanded(child: Divider(color: AppColors.gold.withOpacity(0.3))),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: Text('OR', style: TextStyle(color: AppColors.textLight)),
+                    child: Text('OR', style: TextStyle(color: AppColors.textLight.withOpacity(0.6))),
                   ),
-                  Expanded(child: Divider(color: AppColors.border)),
+                  Expanded(child: Divider(color: AppColors.gold.withOpacity(0.3))),
                 ],
               ),
               const SizedBox(height: 20),
 
-              // Guest Login Button
+              // Continue as Guest Button (Deep Teal + Gold Text)
               SizedBox(
                 height: 55,
                 child: ElevatedButton(
@@ -122,10 +117,12 @@ class _AuthScreenState extends State<AuthScreen> {
                     );
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary,
+                    backgroundColor: AppColors.primaryDark,  // Darker Teal
+                    foregroundColor: AppColors.gold,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(15),
                     ),
+                    side: BorderSide(color: AppColors.gold, width: 1),
                   ),
                   child: Text(
                     'Continue as Guest',
@@ -136,6 +133,18 @@ class _AuthScreenState extends State<AuthScreen> {
                     ),
                   ),
                 ),
+              ),
+
+              const SizedBox(height: 30),
+
+              // Footer
+              Text(
+                'By continuing, you agree to our Terms & Privacy Policy',
+                style: TextStyle(
+                  fontSize: 12,
+                  color: AppColors.textLight.withOpacity(0.6),
+                ),
+                textAlign: TextAlign.center,
               ),
             ],
           ),
