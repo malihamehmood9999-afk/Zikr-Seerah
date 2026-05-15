@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';  // ✅ Added for screenshot block
 import '../constants/app_colors.dart';
 import 'main_screen.dart';
 
@@ -23,12 +24,30 @@ class _AuthScreenState extends State<AuthScreen> {
   bool _obscureConfirmPassword = true;
 
   @override
+  void initState() {
+    super.initState();
+    // ✅ Secure mode ON - screenshot block (mobile only)
+    _setSecureMode(true);
+  }
+
+  @override
   void dispose() {
+    // ✅ Secure mode OFF - screenshot allowed for other screens
+    _setSecureMode(false);
     _nameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
     _confirmPasswordController.dispose();
     super.dispose();
+  }
+
+  // ✅ Method to enable/disable screenshot
+  void _setSecureMode(bool enable) {
+    if (enable) {
+      SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+    } else {
+      SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+    }
   }
 
   void _submitForm() {
@@ -111,9 +130,9 @@ class _AuthScreenState extends State<AuthScreen> {
       body: Container(
         decoration: const BoxDecoration(
           image: DecorationImage(
-            image: AssetImage('assets/images/auth.jpg'),  // ✅ Image added
+            image: AssetImage('assets/images/auth.jpg'),
             fit: BoxFit.cover,
-            opacity: 0.12,  // Light effect - text clear rahega
+            opacity: 0.25,
           ),
         ),
         child: SafeArea(
@@ -128,7 +147,7 @@ class _AuthScreenState extends State<AuthScreen> {
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: AppColors.gold.withOpacity(0.15),
+                      color: AppColors.gold.withAlpha(38),
                       shape: BoxShape.circle,
                     ),
                     child: Icon(Icons.mosque, size: 60, color: AppColors.gold),

@@ -18,7 +18,7 @@ class HighlightCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       margin: const EdgeInsets.only(bottom: 14),
-      color: AppColors.cardBg,
+      color: Colors.white.withAlpha(20),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: InkWell(
         onTap: onTap,
@@ -30,10 +30,10 @@ class HighlightCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: AppColors.accent.withAlpha(38),
+                  color: AppColors.gold.withAlpha(20),  // ✅ Golden background
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: Icon(icon, color: AppColors.accent, size: 26),
+                child: Icon(icon, color: AppColors.gold, size: 26),  // ✅ Golden icon
               ),
               const SizedBox(width: 16),
               Expanded(
@@ -45,7 +45,7 @@ class HighlightCard extends StatelessWidget {
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
-                        color: AppColors.textDark,
+                        color: Colors.white,
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -53,13 +53,13 @@ class HighlightCard extends StatelessWidget {
                       subtitle,
                       style: TextStyle(
                         fontSize: 13,
-                        color: AppColors.textHint,
+                        color: Colors.white54,
                       ),
                     ),
                   ],
                 ),
               ),
-              Icon(Icons.arrow_forward_ios, size: 14, color: AppColors.accent),
+              Icon(Icons.arrow_forward_ios, size: 14, color: AppColors.gold),  // ✅ Golden arrow
             ],
           ),
         ),

@@ -22,117 +22,237 @@ class _HomeScreenState extends State<HomeScreen> {
     return Container(
       decoration: const BoxDecoration(
         image: DecorationImage(
-          image: AssetImage('assets/images/quran.jpg'),
+          image: AssetImage('assets/images/auth.jpg'),
           fit: BoxFit.cover,
-          opacity: 0.15,
+          opacity: 0.2,
         ),
       ),
       child: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(16),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // Header
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              // ========== HEADER (Text Thora Neeche - 2 steps down) ==========
+              Column(
                 children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('🕌 Zikr & Seerah',
-                          style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: AppColors.textDark)),
-                      const SizedBox(height: 6),
-                      Text('ٱلسَّلَامُ عَلَيْكُمْ',
-                          style: TextStyle(fontSize: 18, fontFamily: 'serif', color: AppColors.accent)),
-                      Text('Assalamualaikum',
-                          style: TextStyle(fontSize: 14, color: AppColors.textHint)),
-                    ],
-                  ),
                   Container(
-                    padding: const EdgeInsets.all(12),
+                    padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      color: AppColors.accent.withAlpha(38),
+                      color: AppColors.gold.withAlpha(20),
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(Icons.mosque, color: AppColors.accent, size: 36),
+                    child: Icon(Icons.mosque, color: AppColors.gold, size: 32),
+                  ),
+                  const SizedBox(height: 20),  // 🔥 12 se 20 (2 steps down)
+                  Text(
+                    'Zikr & Seerah',
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.gold,
+                      letterSpacing: 0.5,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 10),  // 🔥 6 se 10 (1 step down)
+                  Text(
+                    'ٱلسَّلَامُ عَلَيْكُمْ',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontFamily: 'serif',
+                      color: AppColors.gold.withAlpha(204),
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 6),  // 🔥 2 se 6 (1 step down)
+                  Text(
+                    'Assalamualaikum',
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: Colors.white70,
+                    ),
+                    textAlign: TextAlign.center,
                   ),
                 ],
               ),
-              const SizedBox(height: 25),
+              const SizedBox(height: 20),
 
-              // Today's Zikr Card
+              // ========== TODAY'S ZIKR CARD ==========
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.all(24),
+                padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [AppColors.primary, AppColors.primaryDark],
-                  ),
-                  borderRadius: BorderRadius.circular(28),
+                  color: Colors.white.withAlpha(20),
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(color: AppColors.gold.withAlpha(40), width: 1),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(children: [
-                      Icon(Icons.star, color: AppColors.accent, size: 22),
-                      const SizedBox(width: 10),
-                      Text('Today\'s Zikr',
-                          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.textDark)),
-                    ]),
-                    const SizedBox(height: 20),
+                    // Row: Left (Title) + Right (Prayer Image)
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('📿 Tasbeeh Counter', style: TextStyle(fontSize: 16, color: AppColors.textLight)),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
-                          decoration: BoxDecoration(
-                            color: AppColors.accent.withAlpha(204),
-                            borderRadius: BorderRadius.circular(50),
+                        // Left Side - Title
+                        Row(
+                          children: [
+                            Icon(Icons.star, color: AppColors.gold, size: 22),
+                            const SizedBox(width: 8),
+                            Text(
+                              'Today\'s Zikr',
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.gold,
+                              ),
+                            ),
+                          ],
+                        ),
+                        // Right Side - Prayer Image
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(12),
+                          child: Image.asset(
+                            'assets/images/prayer.jpg',
+                            height: 50,
+                            width: 50,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) {
+                              return Container(
+                                height: 50,
+                                width: 50,
+                                color: AppColors.gold.withAlpha(30),
+                                child: Icon(Icons.image_not_supported, color: AppColors.gold, size: 25),
+                              );
+                            },
                           ),
-                          child: Text('$_counter',
-                              style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: AppColors.primaryDark)),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 10),
+
+                    Text(
+                      'Tasbeeh Counter',
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: Colors.white70,
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+
+                    // Counter
+                    Center(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                        decoration: BoxDecoration(
+                          color: AppColors.gold.withAlpha(30),
+                          borderRadius: BorderRadius.circular(50),
+                          border: Border.all(color: AppColors.gold.withAlpha(80), width: 1),
+                        ),
+                        child: Text(
+                          '$_counter',
+                          style: TextStyle(
+                            fontSize: 36,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.gold,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+
+                    // Buttons
                     Row(
                       children: [
-                        Expanded(child: ElevatedButton(onPressed: _increment, child: const Text('+1'))),
-                        const SizedBox(width: 12),
-                        Expanded(child: ElevatedButton(onPressed: _addTen, child: const Text('+10'))),
-                        const SizedBox(width: 12),
-                        Expanded(child: OutlinedButton(onPressed: _decrement, child: const Text('-1'))),
+                        Expanded(
+                          child: ElevatedButton(
+                            onPressed: _increment,
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.gold.withAlpha(30),
+                              foregroundColor: AppColors.gold,
+                              side: BorderSide(color: AppColors.gold.withAlpha(80)),
+                              padding: const EdgeInsets.symmetric(vertical: 12),
+                            ),
+                            child: const Text('+1', style: TextStyle(fontSize: 16)),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: ElevatedButton(
+                            onPressed: _addTen,
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.gold.withAlpha(20),
+                              foregroundColor: AppColors.gold,
+                              side: BorderSide(color: AppColors.gold.withAlpha(80)),
+                              padding: const EdgeInsets.symmetric(vertical: 12),
+                            ),
+                            child: const Text('+10', style: TextStyle(fontSize: 16)),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: OutlinedButton(
+                            onPressed: _decrement,
+                            style: OutlinedButton.styleFrom(
+                              side: BorderSide(color: AppColors.gold),
+                              foregroundColor: AppColors.gold,
+                              padding: const EdgeInsets.symmetric(vertical: 12),
+                            ),
+                            child: const Text('-1', style: TextStyle(fontSize: 16)),
+                          ),
+                        ),
                       ],
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 10),
                     SizedBox(
                       width: double.infinity,
-                      child: OutlinedButton(onPressed: _reset, child: const Text('Reset Count')),
+                      child: OutlinedButton(
+                        onPressed: _reset,
+                        style: OutlinedButton.styleFrom(
+                          side: BorderSide(color: AppColors.gold),
+                          foregroundColor: AppColors.gold,
+                          padding: const EdgeInsets.symmetric(vertical: 10),
+                        ),
+                        child: const Text('Reset Count', style: TextStyle(fontSize: 14)),
+                      ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 28),
+              const SizedBox(height: 24),
 
-              // Seerah Highlights Section
-              Row(
-                children: [
-                  Container(
-                    width: 6,
-                    height: 28,
-                    decoration: BoxDecoration(
-                      color: AppColors.accent,
-                      borderRadius: BorderRadius.circular(4),
+              // ========== SEERAH HIGHLIGHTS ==========
+              Center(
+                child: Column(
+                  children: [
+                    Container(
+                      width: 50,
+                      height: 3,
+                      decoration: BoxDecoration(
+                        color: AppColors.gold,
+                        borderRadius: BorderRadius.circular(2),
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 12),
-                  Text('✨ Seerah Highlights',
-                      style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppColors.accent)),
-                ],
+                    const SizedBox(height: 10),
+                    Text(
+                      'Seerah Highlights',
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.gold,
+                        letterSpacing: 0.5,
+                      ),
+                    ),
+                    Container(
+                      width: 35,
+                      height: 2,
+                      decoration: BoxDecoration(
+                        color: AppColors.gold.withAlpha(102),
+                        borderRadius: BorderRadius.circular(1),
+                      ),
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(height: 16),
 

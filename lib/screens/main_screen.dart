@@ -26,14 +26,15 @@ class _MainScreenState extends State<MainScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: IslamicBackground(child: _screens[_selectedIndex]),
+      body: _screens[_selectedIndex],  // ✅ Removed IslamicBackground (purple gradient)
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         currentIndex: _selectedIndex,
         onTap: (index) => setState(() => _selectedIndex = index),
-        selectedItemColor: AppColors.gold,
-        unselectedItemColor: AppColors.textLight,
-        backgroundColor: AppColors.primary,
+        selectedItemColor: Colors.white,  // ✅ Changed to white
+        unselectedItemColor: Colors.white54,  // ✅ Changed to light white
+        backgroundColor: Colors.transparent,  // ✅ Transparent background
+        elevation: 0,  // ✅ No shadow
         selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold),
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home_outlined), label: 'Home'),
