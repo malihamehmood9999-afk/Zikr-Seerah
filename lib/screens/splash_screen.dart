@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../constants/app_colors.dart';
 import 'auth_screen.dart';
 
@@ -13,6 +14,11 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
+    // Image preload karo
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      precacheImage(const AssetImage('assets/images/splashh.jpg'), context);
+    });
+
     Future.delayed(const Duration(seconds: 3), () {
       if (mounted) {
         Navigator.pushReplacement(
@@ -26,60 +32,110 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        // Background Image
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage('assets/images/splash.jpg'),
-            fit: BoxFit.cover,
-          ),
-        ),
-        child: Container(
-          // Dark overlay to make text readable
-          decoration: BoxDecoration(
-            color: Colors.black.withAlpha(128), // Semi-transparent black
-          ),
-          child: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                // Arabic Name
-                const Text(
-                  'ذِكْر وَسِيرَة',
-                  style: TextStyle(
-                    fontSize: 36,
-                    fontWeight: FontWeight.bold,
-                    fontFamily: 'serif',
-                    color: Colors.white,
-                    letterSpacing: 2,
-                    shadows: [
-                      Shadow(
-                        color: Colors.black54,
-                        blurRadius: 8,
+      backgroundColor: AppColors.primary,
+      body: FutureBuilder(
+        future: precacheImage(const AssetImage('assets/images/splashh.jpg'), context),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            // Loading screen
+            return Container(
+              color: AppColors.primary,
+              child: Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        color: AppColors.accent.withAlpha(38),
+                        shape: BoxShape.circle,
                       ),
-                    ],
-                  ),
+                      child: const Icon(
+                        Icons.mosque,
+                        size: 70,
+                        color: AppColors.accent,
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    Text(
+                      'ذِكْر وَسِيرَة',
+                      style: GoogleFonts.cairo(
+                        fontSize: 36,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                    const SizedBox(height: 50),
+                    const CircularProgressIndicator(
+                      valueColor: AlwaysStoppedAnimation<Color>(AppColors.accent),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 12),
-                // English Name
-                const Text(
-                  'Zikr & Seerah',
-                  style: TextStyle(
-                    fontSize: 20,
-                    color: Colors.white70,
-                    letterSpacing: 2,
-                  ),
-                ),
-                const SizedBox(height: 50),
-                // Loading Indicator
-                CircularProgressIndicator(
-                  valueColor: AlwaysStoppedAnimation<Color>(AppColors.accent),
-                  backgroundColor: Colors.white24,
-                ),
-              ],
+              ),
+            );
+          }
+          // Main Splash Screen with Image
+          return Container(
+            decoration: const BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage('assets/images/splashh.jpg'),
+                fit: BoxFit.cover,
+              ),
             ),
-          ),
-        ),
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.black.withAlpha(100),
+              ),
+              child: Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    // Arabic Name - Professional Calligraphy Style
+                    Text(
+                      'ذِكْر وَسِيرَة',
+                      style: GoogleFonts.cairo(
+                        fontSize: 42,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.gold,
+                        letterSpacing: 2,
+                        shadows: [
+                          const Shadow(
+                            color: Colors.black45,
+                            blurRadius: 10,
+                            offset: Offset(2, 2),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    // English Subtitle
+                    Text(
+                      'Zikr & Seerah',
+                      style: GoogleFonts.poppins(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.white70,
+                        letterSpacing: 3,
+                        shadows: [
+                          const Shadow(
+                            color: Colors.black45,
+                            blurRadius: 5,
+                            offset: Offset(1, 1),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 50),
+                    CircularProgressIndicator(
+                      valueColor: AlwaysStoppedAnimation<Color>(AppColors.gold),
+                      backgroundColor: Colors.white24,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
       ),
     );
   }

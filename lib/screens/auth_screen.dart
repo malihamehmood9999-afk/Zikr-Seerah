@@ -108,108 +108,84 @@ class _AuthScreenState extends State<AuthScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.primary,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24.0),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(20),
-                  decoration: BoxDecoration(
-                    color: AppColors.gold.withOpacity(0.15),
-                    shape: BoxShape.circle,
+      body: Container(
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage('assets/images/auth.jpg'),  // ✅ Image added
+            fit: BoxFit.cover,
+            opacity: 0.12,  // Light effect - text clear rahega
+          ),
+        ),
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24.0),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: AppColors.gold.withOpacity(0.15),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(Icons.mosque, size: 60, color: AppColors.gold),
                   ),
-                  child: Icon(Icons.mosque, size: 60, color: AppColors.gold),
-                ),
-                const SizedBox(height: 30),
+                  const SizedBox(height: 30),
 
-                Text(
-                  _isLogin ? 'Welcome Back! 👋' : 'Create Account ✨',
-                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: AppColors.textLight),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 10),
+                  Text(
+                    _isLogin ? 'Welcome' : 'Sign Up',
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textLight,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 10),
 
-                Text(
-                  _isLogin ? 'Sign in to continue your spiritual journey' : 'Join us to track your Zikr and Seerah',
-                  style: TextStyle(fontSize: 14, color: AppColors.textLight.withOpacity(0.8)),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 40),
+                  Text(
+                    _isLogin ? 'Sign in to continue your spiritual journey' : 'Join us to track your Zikr and Seerah',
+                    style: TextStyle(fontSize: 14, color: AppColors.textLight.withOpacity(0.8)),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 40),
 
-                // Name Field (Only Sign Up)
-                if (!_isLogin) ...[
+                  // Name Field (Only Sign Up)
+                  if (!_isLogin) ...[
+                    TextFormField(
+                      controller: _nameController,
+                      style: TextStyle(color: AppColors.textLight),
+                      decoration: _inputDecoration('Full Name', Icons.person),
+                      validator: _validateName,
+                    ),
+                    const SizedBox(height: 16),
+                  ],
+
+                  // Email Field
                   TextFormField(
-                    controller: _nameController,
+                    controller: _emailController,
                     style: TextStyle(color: AppColors.textLight),
-                    decoration: _inputDecoration('Full Name', Icons.person),
-                    validator: _validateName,
+                    keyboardType: TextInputType.emailAddress,
+                    decoration: _inputDecoration('Email', Icons.email),
+                    validator: _validateEmail,
                   ),
                   const SizedBox(height: 16),
-                ],
 
-                // Email Field
-                TextFormField(
-                  controller: _emailController,
-                  style: TextStyle(color: AppColors.textLight),
-                  keyboardType: TextInputType.emailAddress,
-                  decoration: _inputDecoration('Email', Icons.email),
-                  validator: _validateEmail,
-                ),
-                const SizedBox(height: 16),
-
-                // Password Field
-                TextFormField(
-                  controller: _passwordController,
-                  obscureText: _obscurePassword,
-                  style: TextStyle(color: AppColors.textLight),
-                  decoration: InputDecoration(
-                    labelText: 'Password',
-                    labelStyle: TextStyle(color: AppColors.textLight.withOpacity(0.7)),
-                    prefixIcon: Icon(Icons.lock, color: AppColors.gold),
-                    suffixIcon: IconButton(
-                      icon: Icon(_obscurePassword ? Icons.visibility_off : Icons.visibility, color: AppColors.gold),
-                      onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15),
-                      borderSide: BorderSide(color: AppColors.gold.withOpacity(0.3)),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15),
-                      borderSide: BorderSide(color: AppColors.gold, width: 2),
-                    ),
-                    errorBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15),
-                      borderSide: const BorderSide(color: Colors.red, width: 1),
-                    ),
-                    focusedErrorBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15),
-                      borderSide: const BorderSide(color: Colors.red, width: 2),
-                    ),
-                  ),
-                  validator: _validatePassword,
-                ),
-                const SizedBox(height: 16),
-
-                // Confirm Password Field (Only Sign Up)
-                if (!_isLogin) ...[
+                  // Password Field
                   TextFormField(
-                    controller: _confirmPasswordController,
-                    obscureText: _obscureConfirmPassword,
+                    controller: _passwordController,
+                    obscureText: _obscurePassword,
                     style: TextStyle(color: AppColors.textLight),
                     decoration: InputDecoration(
-                      labelText: 'Confirm Password',
+                      labelText: 'Password',
                       labelStyle: TextStyle(color: AppColors.textLight.withOpacity(0.7)),
                       prefixIcon: Icon(Icons.lock, color: AppColors.gold),
                       suffixIcon: IconButton(
-                        icon: Icon(_obscureConfirmPassword ? Icons.visibility_off : Icons.visibility, color: AppColors.gold),
-                        onPressed: () => setState(() => _obscureConfirmPassword = !_obscureConfirmPassword),
+                        icon: Icon(_obscurePassword ? Icons.visibility_off : Icons.visibility, color: AppColors.gold),
+                        onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(15),
@@ -228,102 +204,138 @@ class _AuthScreenState extends State<AuthScreen> {
                         borderSide: const BorderSide(color: Colors.red, width: 2),
                       ),
                     ),
-                    validator: _validateConfirmPassword,
+                    validator: _validatePassword,
                   ),
-                  const SizedBox(height: 24),
-                ],
+                  const SizedBox(height: 16),
 
-                if (_isLogin) const SizedBox(height: 8),
-
-                // Forgot Password
-                if (_isLogin)
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: TextButton(
-                      onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Forgot Password? Coming soon!'))),
-                      child: Text('Forgot Password?', style: TextStyle(color: AppColors.gold)),
+                  // Confirm Password Field (Only Sign Up)
+                  if (!_isLogin) ...[
+                    TextFormField(
+                      controller: _confirmPasswordController,
+                      obscureText: _obscureConfirmPassword,
+                      style: TextStyle(color: AppColors.textLight),
+                      decoration: InputDecoration(
+                        labelText: 'Confirm Password',
+                        labelStyle: TextStyle(color: AppColors.textLight.withOpacity(0.7)),
+                        prefixIcon: Icon(Icons.lock, color: AppColors.gold),
+                        suffixIcon: IconButton(
+                          icon: Icon(_obscureConfirmPassword ? Icons.visibility_off : Icons.visibility, color: AppColors.gold),
+                          onPressed: () => setState(() => _obscureConfirmPassword = !_obscureConfirmPassword),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(15),
+                          borderSide: BorderSide(color: AppColors.gold.withOpacity(0.3)),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(15),
+                          borderSide: BorderSide(color: AppColors.gold, width: 2),
+                        ),
+                        errorBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(15),
+                          borderSide: const BorderSide(color: Colors.red, width: 1),
+                        ),
+                        focusedErrorBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(15),
+                          borderSide: const BorderSide(color: Colors.red, width: 2),
+                        ),
+                      ),
+                      validator: _validateConfirmPassword,
                     ),
-                  ),
-
-                const SizedBox(height: 16),
-
-                // Submit Button
-                SizedBox(
-                  height: 55,
-                  child: ElevatedButton(
-                    onPressed: _submitForm,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.gold,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-                    ),
-                    child: Text(
-                      _isLogin ? 'Sign In' : 'Sign Up',
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.primaryDark),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 20),
-
-                // OR Divider
-                Row(
-                  children: [
-                    Expanded(child: Divider(color: AppColors.gold.withOpacity(0.3))),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: Text('OR', style: TextStyle(color: AppColors.textLight.withOpacity(0.6))),
-                    ),
-                    Expanded(child: Divider(color: AppColors.gold.withOpacity(0.3))),
+                    const SizedBox(height: 24),
                   ],
-                ),
-                const SizedBox(height: 20),
 
-                // Google Button
-                SizedBox(
-                  height: 55,
-                  child: OutlinedButton(
-                    onPressed: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const MainScreen())),
-                    style: OutlinedButton.styleFrom(
-                      side: BorderSide(color: AppColors.gold, width: 1.5),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(Icons.g_mobiledata, color: AppColors.gold, size: 28),
-                        const SizedBox(width: 12),
-                        Text('Continue with Google', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500, color: AppColors.gold)),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 24),
+                  if (_isLogin) const SizedBox(height: 8),
 
-                // Toggle between Sign In & Sign Up
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      _isLogin ? "Don't have an account? " : "Already have an account? ",
-                      style: TextStyle(color: AppColors.textLight.withOpacity(0.8)),
-                    ),
-                    GestureDetector(
-                      onTap: () => setState(() => _isLogin = !_isLogin),
-                      child: Text(
-                        _isLogin ? 'Sign Up' : 'Sign In',
-                        style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.bold),
+                  // Forgot Password
+                  if (_isLogin)
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton(
+                        onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Forgot Password? Coming soon!'))),
+                        child: Text('Forgot Password?', style: TextStyle(color: AppColors.gold)),
                       ),
                     ),
-                  ],
-                ),
 
-                const SizedBox(height: 20),
+                  const SizedBox(height: 16),
 
-                Text(
-                  'By continuing, you agree to our Terms & Privacy Policy',
-                  style: TextStyle(fontSize: 12, color: AppColors.textLight.withOpacity(0.5)),
-                  textAlign: TextAlign.center,
-                ),
-              ],
+                  // Submit Button
+                  SizedBox(
+                    height: 55,
+                    child: ElevatedButton(
+                      onPressed: _submitForm,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.gold,
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                      ),
+                      child: Text(
+                        _isLogin ? 'Sign In' : 'Sign Up',
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.primaryDark),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+
+                  // OR Divider
+                  Row(
+                    children: [
+                      Expanded(child: Divider(color: AppColors.gold.withOpacity(0.3))),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: Text('OR', style: TextStyle(color: AppColors.textLight.withOpacity(0.6))),
+                      ),
+                      Expanded(child: Divider(color: AppColors.gold.withOpacity(0.3))),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+
+                  // Google Button
+                  SizedBox(
+                    height: 55,
+                    child: OutlinedButton(
+                      onPressed: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const MainScreen())),
+                      style: OutlinedButton.styleFrom(
+                        side: BorderSide(color: AppColors.gold, width: 1.5),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(Icons.g_mobiledata, color: AppColors.gold, size: 28),
+                          const SizedBox(width: 12),
+                          Text('Continue with Google', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500, color: AppColors.gold)),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+
+                  // Toggle between Sign In & Sign Up
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        _isLogin ? "Don't have an account? " : "Already have an account? ",
+                        style: TextStyle(color: AppColors.textLight.withOpacity(0.8)),
+                      ),
+                      GestureDetector(
+                        onTap: () => setState(() => _isLogin = !_isLogin),
+                        child: Text(
+                          _isLogin ? 'Sign Up' : 'Sign In',
+                          style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  Text(
+                    'By continuing, you agree to our Terms & Privacy Policy',
+                    style: TextStyle(fontSize: 12, color: AppColors.textLight.withOpacity(0.5)),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
             ),
           ),
         ),
