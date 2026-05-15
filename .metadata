@@ -1,0 +1,15 @@
+# This file tracks properties of this Flutter project.
+# Used by Flutter tool to assess capabilities and perform upgrades.
+
+version:
+  revision: 36335036ee366164283b07090885e34743202860
+  channel: stable
+
+project_type: app
+
+# Keep manually created platform directories in sync with the list below.
+platforms:
+  android:
+    name: android
+  web:
+    name: web
