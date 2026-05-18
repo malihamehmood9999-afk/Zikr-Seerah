@@ -1,5 +1,5 @@
 name: zikr_and_seerah
-description: A new Flutter project for Zikr and Seerah.
+description: A Zikr and Seerah Islamic App
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -9,16 +9,28 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  cupertino_icons: ^1.0.2
-  firebase_core: ^2.15.1 # Added for firebase_options.dart
+  cupertino_icons: ^1.0.6
+  share_plus: ^7.2.1
+  shared_preferences: ^2.2.2
+  google_fonts: ^6.1.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^2.0.0
+  flutter_lints: ^3.0.0
 
 flutter:
   uses-material-design: true
   assets:
     - assets/images/
-    - assets/fonts/
+  fonts:
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo-Regular.ttf
+        - asset: assets/fonts/Cairo-Bold.ttf
+          weight: 700
+    - family: Montserrat
+      fonts:
+        - asset: assets/fonts/Montserrat-Regular.ttf
+        - asset: assets/fonts/Montserrat-Bold.ttf
+          weight: 700

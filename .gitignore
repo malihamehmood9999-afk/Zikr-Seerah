@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # https://dart.dev/guides/libraries/private-files
 # Created by https://www.toptal.com/developers/gitignore/api/flutter
 
@@ -21,6 +22,8 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
+=======
+>>>>>>> 5a049cc24efe5339ce61c468c53dbf35b71642e8
 # Miscellaneous
 *.class
 *.log
@@ -33,9 +36,42 @@ app.*.map.json
 .history
 .svn/
 .swiftpm/
+<<<<<<< HEAD
+=======
+migrate_working_dir/
+>>>>>>> 5a049cc24efe5339ce61c468c53dbf35b71642e8
 
 # IntelliJ related
 *.iml
 *.ipr
 *.iws
 .idea/
+<<<<<<< HEAD
+=======
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+>>>>>>> 5a049cc24efe5339ce61c468c53dbf35b71642e8

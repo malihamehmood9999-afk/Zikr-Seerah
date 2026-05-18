@@ -1,6 +1,11 @@
-class AhlebaytMember {
+class AhleBaytMember {
   final String name;
+  final String title;
   final String description;
 
-  AhlebaytMember({required this.name, required this.description});
+  AhleBaytMember({
+    required this.name,
+    required this.title,
+    required this.description,
+  });
 }

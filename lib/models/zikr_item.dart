@@ -1,7 +1,13 @@
 class ZikrItem {
-  final String title;
   final String arabic;
+  final String transliteration;
   final String translation;
+  final int count;
 
-  ZikrItem({required this.title, required this.arabic, required this.translation});
+  const ZikrItem({
+    required this.arabic,
+    required this.transliteration,
+    required this.translation,
+    required this.count,
+  });
 }
